@@ -81,7 +81,7 @@ function Lightbox({ url, pathname, caption, index, total, onClose, onPrev, onNex
   );
 }
 
-function AdminLock({ isAdmin, hidden }: { isAdmin: boolean; hidden?: boolean }) {
+export function AdminLock({ isAdmin, hidden }: { isAdmin: boolean; hidden?: boolean }) {
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("");
 

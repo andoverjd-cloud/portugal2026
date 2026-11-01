@@ -1,6 +1,6 @@
 import { list, del } from "@vercel/blob";
 import { neon } from "@neondatabase/serverless";
-import { MemoriesGrid } from "./MemoriesGrid";
+import { MemoriesGrid, AdminLock } from "./MemoriesGrid";
 import type { OrderItem, DayInfo } from "./MemoriesGrid";
 import { days as itineraryDays } from "../../lib/itinerary";
 
@@ -165,6 +165,8 @@ export default async function MemoriesPage({
           />
         )}
       </div>
+
+      {(listError || blobs.length === 0) && <AdminLock isAdmin={isAdmin} />}
 
       <footer
         className="py-8 px-4 text-center text-sm"
