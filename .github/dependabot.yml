@@ -1,0 +1,16 @@
+# Weekly dependency updates. Dependabot opens pull requests only: nothing merges or deploys
+# by itself. Vercel builds a preview of each PR; merge after it builds. Major versions get
+# their own PR. Summarized in the Mac mini's Monday "Weekly upgrade check".
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "sunday"
+      time: "20:00"
+      timezone: "America/New_York"
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
