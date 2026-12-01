@@ -14,3 +14,8 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
+    ignore:
+      # TypeScript 7 (the native rewrite) isn't supported by Next 16 yet: builds fail with
+      # "typescript not installed". Remove once Next supports it.
+      - dependency-name: "typescript"
+        versions: [">=7"]
